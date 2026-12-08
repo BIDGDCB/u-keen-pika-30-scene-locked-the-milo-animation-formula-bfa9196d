@@ -7,6 +7,12 @@ negative prompt, a fixed template order, first/last-frame animation with
 locked camera, and a sound lock (rain loop, piano motif, 220Hz hum, no
 dialogue). Four scenes give a complete arc; QC rejects any stripe, scarf,
 or eye-colour drift. The assert enforces the 1000-character limit.
+
+Design note (revision): first/last-frame animation is chosen over free
+text-to-video because both endpoints are already QC-approved keyframes, so
+drift can only appear mid-shot where motion blur hides it. The hum rising
+in scene 3 is the emotional cue that replaces dialogue — the lantern
+"answers" Milo before the dawn payoff resolves the piano motif.
 """
 import os
 
@@ -14,6 +20,8 @@ ENTRY = "LOCK: 'Milo, chubby orange tabby, cream muzzle/belly, teal scarf, green
 LIMIT = 1000
 
 def main() -> None:
+    # Write ENTRY verbatim in UTF-8 (arrows included), no trailing newline,
+    # so the file matches the 947-character formula checked above.
     assert 1 <= len(ENTRY) <= LIMIT, len(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
